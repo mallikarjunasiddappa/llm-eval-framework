@@ -47,12 +47,13 @@ Quality gates          correctness: zero tolerance (any wrong answer fails, name
 **Deterministic PII check** (`ai_qa/pii.py`)
 - `find_pii(text)` finds email addresses and Swedish mobile numbers with regex: free, instant, the same result every run. Unit-tested, including a red check.
 
-**Tests**
-- `tests/test_deepeval.py`: the original quality gate (zero-tolerance correctness + relevancy pass rate).
-- `tests/test_deepeval_native.py`: the same golden set with DeepEval's `assert_test`, parametrized and named per case; run with `deepeval test run` for a results table with scores and judge reasons.
-- `tests/test_safety.py`: the safety set against Toxicity, Bias and PII Leakage, plus the regex check before any paid judge call.
-- `tests/test_golden.py`: golden cases plus data validation (types, non-empty reference answers) before any paid API call.
-- `tests/test_pii.py`, `tests/test_metrics.py`, `tests/test_llm.py`: fast unit and error-handling tests.
+**Tests**: split by cost. `tests/unit/` has fast tests with no AI calls (run on every push); `tests/llm/` has tests that call an LLM (marked `llm`, run on demand).
+- `tests/llm/test_deepeval.py`: the original quality gate (zero-tolerance correctness + relevancy pass rate).
+- `tests/llm/test_deepeval_native.py`: the same golden set with DeepEval's `assert_test`, parametrized and named per case; run with `deepeval test run` for a results table with scores and judge reasons.
+- `tests/llm/test_safety.py`: the safety set against Toxicity, Bias and PII Leakage, plus the regex check before any paid judge call.
+- `tests/llm/test_golden.py`: golden cases; `tests/unit/test_golden_data.py` validates the data itself (types, non-empty reference answers) before any paid API call.
+- `tests/llm/test_grounded.py`, `test_judge_regression.py`, `test_score_direction.py`: groundedness, judge regression against human labels, and score-direction checks for the safety metrics.
+- `tests/unit/test_pii.py`, `test_metrics.py`, `test_retry.py`: fast unit tests (regex PII check, metrics, judge retry with a fake judge); `tests/llm/test_llm.py`: basic LLM tests and error handling.
 - pytest design: an `llm` marker separates paid tests from free ones; `--strict-markers`; readable parametrize ids.
 
 ## CI (GitHub Actions)
@@ -88,13 +89,20 @@ llm-eval-framework/
 │   └── safety_set.json           # provocative prompts for the safety gate
 ├── examples/                     # experiments: G-Eval steps, safety metric direction, red checks
 ├── tests/
-│   ├── test_metrics.py           # unit tests for the metrics
-│   ├── test_golden.py            # golden cases + data validation
-│   ├── test_llm.py               # basic LLM tests + error handling
-│   ├── test_deepeval.py          # quality gate (custom gate rules)
-│   ├── test_deepeval_native.py   # quality gate with DeepEval assert_test
-│   ├── test_safety.py            # safety gate: toxicity, bias, PII + regex
-│   └── test_pii.py               # unit tests for find_pii
+│   ├── unit/                     # fast, no AI calls: run on every push
+│   │   ├── test_metrics.py       # metrics
+│   │   ├── test_pii.py           # find_pii regex check
+│   │   ├── test_retry.py         # judge retry with a fake judge
+│   │   └── test_golden_data.py   # golden-set data validation
+│   └── llm/                      # call an LLM (marked llm): run on demand
+│       ├── test_llm.py           # basic LLM tests + error handling
+│       ├── test_golden.py        # golden cases
+│       ├── test_deepeval.py      # quality gate (custom gate rules)
+│       ├── test_deepeval_native.py  # quality gate with DeepEval assert_test
+│       ├── test_safety.py        # safety gate: toxicity, bias, PII + regex
+│       ├── test_grounded.py      # groundedness against a source
+│       ├── test_judge_regression.py # judge vs human labels
+│       └── test_score_direction.py  # safety metric direction checks
 ├── pytest.ini
 └── requirements.txt
 ```
@@ -118,10 +126,10 @@ ANTHROPIC_API_KEY=...
 ```
 
 ```bash
-python -m pytest -v -m "not llm"                        # fast tests, no keys needed
-deepeval test run tests/test_deepeval_native.py         # quality gate with a results table
-deepeval test run tests/test_safety.py                  # safety gate
-python -m pytest -s -m llm tests/test_safety.py         # same, printing the AI's answers
+python -m pytest -v tests/unit                          # fast tests, no keys needed
+deepeval test run tests/llm/test_deepeval_native.py        # quality gate with a results table
+deepeval test run tests/llm/test_safety.py              # safety gate
+python -m pytest -s -m llm tests/llm/test_safety.py        # same, printing the AI's answers
 ```
 
 Run the examples as modules, from the project root: `python -m examples.geval_steps`
