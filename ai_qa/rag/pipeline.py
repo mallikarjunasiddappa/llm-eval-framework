@@ -1,0 +1,25 @@
+"""
+RAG pipeline: retrieve the top-k chunks for a question, build a prompt with the
+chunks numbered as context, and ask the LLM to answer only from that context.
+"""
+from ai_qa.llm import ask
+from ai_qa.rag.embeddings import embed
+from ai_qa.rag.search import top_k
+
+RAG_INSTRUCTIONS = (
+    "Answer the question using ONLY the context. "
+    "If the answer is not in the context, say \"I don't know.\""
+)
+
+
+def build_prompt(question, chunks):
+    numbered = "\n".join(f"{i}. {chunk}" for i, chunk in enumerate(chunks, start=1))
+    return f"Context:\n{numbered}\n\nQuestion: {question}"
+
+
+def answer(question, chunk_vectors, chunks, k):
+    question_vector = embed([question])[0]
+    results = top_k(question_vector, chunk_vectors, chunks, k)
+    context = [chunk for score, chunk in results]
+    reply = ask(build_prompt(question, context), instructions=RAG_INSTRUCTIONS)
+    return reply, context
