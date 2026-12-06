@@ -7,3 +7,7 @@ portalocker[win32]==4.4.2; sys_platform == "win32"
 langchain==1.5.2
 langchain-openai==1.8.5
 langchain-text-splitters==1.2.0
+langchain-chroma==1.2.0
+# chromadb pulls huggingface-hub; 2.x needs click>=8.4.2, which breaks deepeval (click<8.4.0)
+huggingface-hub==1.16.1
+click==8.3.3
