@@ -2,7 +2,8 @@ from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_openai import OpenAIEmbeddings
 
-from examples.rag.langchain_load_all import load_chunks
+from ai_qa.rag.loading import load_chunks
+from ai_qa.rag.ingest import ingest
 
 load_dotenv()
 
@@ -17,7 +18,7 @@ store = Chroma(
     persist_directory=CHROMA_DIR,
 )
 
-store.add_documents(load_chunks())
+ingest(store, load_chunks())
 
 stored = store.get()
 print("chunks stored:", len(stored["ids"]))
