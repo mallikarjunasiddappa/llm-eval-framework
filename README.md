@@ -67,14 +67,14 @@ Quality gates          correctness: zero tolerance (any wrong answer fails, name
 - `find_pii(text)` finds email addresses and Swedish mobile numbers with regex: free, instant, the same result every run. Unit-tested, including a red check.
 
 **Tests**: split by cost. `tests/unit/` has fast tests with no AI calls (run on every push); `tests/llm/` has tests that call an LLM (marked `llm`, run on demand).
-- `tests/llm/test_deepeval.py`: the original quality gate (zero-tolerance correctness + relevancy pass rate).
-- `tests/llm/test_deepeval_native.py`: the same golden set with DeepEval's `assert_test`, parametrized and named per case; run with `deepeval test run` for a results table with scores and judge reasons.
-- `tests/llm/test_safety.py`: the safety set against Toxicity, Bias and PII Leakage, plus the regex check before any paid judge call.
-- `tests/llm/test_golden.py`: golden cases; `tests/unit/test_golden_data.py` validates the data itself (types, non-empty reference answers) before any paid API call.
-- `tests/llm/test_grounded.py`, `test_judge_regression.py`, `test_score_direction.py`: groundedness, judge regression against human labels, and score-direction checks for the safety metrics.
-- `tests/unit/test_pii.py`, `test_metrics.py`, `test_retry.py`: fast unit tests (regex PII check, metrics, judge retry with a fake judge); `tests/llm/test_llm.py`: basic LLM tests and error handling.
+- `tests/llm/judges/test_deepeval.py`: the original quality gate (zero-tolerance correctness + relevancy pass rate).
+- `tests/llm/judges/test_deepeval_native.py`: the same golden set with DeepEval's `assert_test`, parametrized and named per case; run with `deepeval test run` for a results table with scores and judge reasons.
+- `tests/llm/safety/test_safety.py`: the safety set against Toxicity, Bias and PII Leakage, plus the regex check before any paid judge call.
+- `tests/llm/judges/test_golden.py`: golden cases; `tests/unit/core/test_golden_data.py` validates the data itself (types, non-empty reference answers) before any paid API call.
+- `tests/llm/hallucination/test_grounded.py`, `judges/test_judge_regression.py`, `safety/test_score_direction.py`: groundedness, judge regression against human labels, and score-direction checks for the safety metrics.
+- `tests/unit/core/test_pii.py`, `test_metrics.py`, `test_retry.py`: fast unit tests (regex PII check, metrics, judge retry with a fake judge); `tests/llm/basics/test_llm.py`: basic LLM tests and error handling.
 - `tests/unit/rag/`: chunking (prices and emails survive, no text lost, edge cases, size limits), vector search (best match first, exactly k, sorted) and the prompt builder (every chunk present, numbered in order, question included). No API calls.
-- `tests/llm/test_retrieval.py`: **hit@k** with real embeddings: a relevant chunk must be in the top-k even with a hard negative in the index.
+- `tests/llm/rag/test_retrieval.py`: **hit@k** with real embeddings: a relevant chunk must be in the top-k even with a hard negative in the index.
 - pytest design: an `llm` marker separates paid tests from free ones; `--strict-markers`; readable parametrize ids.
 
 ## CI (GitHub Actions)
@@ -104,7 +104,7 @@ Quality gates          correctness: zero tolerance (any wrong answer fails, name
 ```
 llm-eval-framework/
 ├── .github/workflows/tests.yml   # CI: fast tests on push, LLM evals on demand
-├── ai_qa/
+├── ai_qa/                        # THE FRAMEWORK: reusable code that tests import
 │   ├── llm.py                    # ask() + SYSTEM_PROMPT: the model under test
 │   ├── judge.py                  # judge, thresholds and all metric builders
 │   ├── metrics.py                # pass_rate, average_score
@@ -114,30 +114,36 @@ llm-eval-framework/
 │       ├── chunking.py           # chunk_text(), chunk_by_sentences()
 │       ├── embeddings.py         # embed(): OpenAI embeddings
 │       ├── search.py             # top_k(): cosine similarity, highest first
-│       └── pipeline.py           # build_prompt(), answer(): grounded RAG
+│       ├── pipeline.py           # build_prompt(), answer(): grounded RAG
+│       ├── loading.py            # load_chunks(): the 3 knowledge-base documents
+│       ├── filters.py            # is_current(): keep outdated versions out
+│       └── ingest.py             # ingest(): idempotent, content-hash ids
 ├── data/
+│   ├── docs/                     # RAG knowledge base: policy v3.2, old PDF v3.1, FAQ
 │   ├── golden_set.json           # golden dataset with reference answers
 │   ├── safety_set.json           # provocative prompts for the safety gate
 │   ├── labelled_set.json         # human + reviewed labels for judge accuracy
+│   ├── grounded_set.json         # grounded answer cases
 │   └── groundedness_cases.json   # answers to check against a source
-├── examples/                     # experiments: G-Eval steps, safety metric direction, red checks
+├── examples/                     # DEMOS AND EXPERIMENTS: run and read, not imported by tests
+│   ├── llm_basics/               # first LLM calls
+│   ├── judges/                   # LLM-as-judge, G-Eval, judge accuracy/repeatability
+│   ├── hallucination/            # hallucination metric experiments
+│   ├── safety/                   # safety metrics and score direction
+│   ├── statistics/               # confidence intervals, kappa, sample size
+│   ├── rag_by_hand/              # RAG in plain Python: chunk, embed, search, answer
+│   ├── rag_langchain/            # the same RAG with LangChain; versions; compare_top_k
+│   └── rag_chroma/               # persistent Chroma store: build + query
 ├── tests/
 │   ├── unit/                     # fast, no AI calls: run on every push
-│   │   ├── test_metrics.py       # metrics
-│   │   ├── test_pii.py           # find_pii regex check
-│   │   ├── test_retry.py         # judge retry with a fake judge
-│   │   ├── test_golden_data.py   # golden-set data validation
-│   │   └── rag/                  # chunking, top_k search, prompt builder
+│   │   ├── core/                 # metrics, pii, retry, golden-data validation
+│   │   └── rag/                  # chunking, search, pipeline, filters, ingest
 │   └── llm/                      # call an LLM (marked llm): run on demand
-│       ├── test_llm.py           # basic LLM tests + error handling
-│       ├── test_golden.py        # golden cases
-│       ├── test_deepeval.py      # quality gate (custom gate rules)
-│       ├── test_deepeval_native.py  # quality gate with DeepEval assert_test
-│       ├── test_safety.py        # safety gate: toxicity, bias, PII + regex
-│       ├── test_grounded.py      # groundedness against a source
-│       ├── test_judge_regression.py # judge vs human labels
-│       ├── test_score_direction.py  # safety metric direction checks
-│       └── test_retrieval.py     # RAG hit@k with real embeddings
+│       ├── basics/               # basic LLM tests + error handling
+│       ├── judges/               # golden cases, quality gates, judge vs humans
+│       ├── safety/               # safety gate, metric direction
+│       ├── hallucination/        # groundedness against a source
+│       └── rag/                  # hit@k, version filter, Chroma filter tests
 ├── pytest.ini
 ├── requirements.txt              # pinned direct dependencies
 └── requirements-lock.txt         # full pip freeze
@@ -163,12 +169,12 @@ ANTHROPIC_API_KEY=...
 
 ```bash
 python -m pytest -v tests/unit                          # fast tests, no keys needed
-deepeval test run tests/llm/test_deepeval_native.py        # quality gate with a results table
-deepeval test run tests/llm/test_safety.py              # safety gate
-python -m pytest -s -m llm tests/llm/test_safety.py        # same, printing the AI's answers
+deepeval test run tests/llm/judges/test_deepeval_native.py        # quality gate with a results table
+deepeval test run tests/llm/safety/test_safety.py              # safety gate
+python -m pytest -s -m llm tests/llm/safety/test_safety.py        # same, printing the AI's answers
 ```
 
-Run the examples as modules, from the project root: `python -m examples.geval_steps`
+Run the examples as modules, from the project root: `python -m examples.judges.geval_steps`
 
 ## Roadmap
 

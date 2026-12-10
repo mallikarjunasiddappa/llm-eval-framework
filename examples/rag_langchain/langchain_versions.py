@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import OpenAIEmbeddings
 
-from examples.rag.langchain_load_all import load_chunks
+from ai_qa.rag.loading import load_chunks
 
 load_dotenv()
 
