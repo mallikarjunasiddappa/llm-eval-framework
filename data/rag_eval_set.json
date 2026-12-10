@@ -1,0 +1,58 @@
+[
+  {
+    "id": "gift_card_refund",
+    "type": "normal",
+    "question": "I paid with a gift card. How long does my refund take?",
+    "expected_any": ["1 working day", "one working day"],
+    "expected_chunk": ["A new gift card is sent"]
+  },
+  {
+    "id": "gift_card_paraphrase",
+    "type": "paraphrase",
+    "question": "My purchase was on a gift card - how fast do I get the money back?",
+    "expected_any": ["1 working day", "one working day"],
+    "expected_chunk": ["A new gift card is sent"]
+  },
+  {
+    "id": "card_refund_version",
+    "type": "version_conflict",
+    "question": "How long does a card refund take?",
+    "expected_any": ["3–5", "3-5", "3 to 5"],
+    "expected_chunk": ["| Card | 3–5 working days |"]
+  },
+  {
+    "id": "opened_earphones",
+    "type": "normal",
+    "question": "Can I return earphones that I have opened?",
+    "expected_any": ["cannot be returned", "can't be returned", "cannot return", "can't return", "not be returned"],
+    "expected_chunk": ["Opened hygiene products (for example earphones"]
+  },
+  {
+    "id": "cash_refund",
+    "type": "normal",
+    "question": "Can I get my money back in cash?",
+    "expected_any": ["original payment method"],
+    "expected_chunk": ["Q: Can I get my money back in cash?"]
+  },
+  {
+    "id": "return_window",
+    "type": "normal",
+    "question": "How many days do I have to return a product?",
+    "expected_any": ["14 days", "14-day", "fourteen days"],
+    "expected_chunk": ["within 14 days of delivery", "normal 14-day return rule"]
+  },
+  {
+    "id": "express_fee",
+    "type": "multi_source",
+    "question": "How much is the Express delivery fee?",
+    "expected_any": ["99.50"],
+    "expected_chunk": ["Express delivery fee (99.50 SEK)", "costs 99.50 SEK"]
+  },
+  {
+    "id": "ship_to_norway",
+    "type": "not_in_docs",
+    "question": "Do you deliver to Norway?",
+    "expected_any": ["I don't know"],
+    "expected_chunk": []
+  }
+]
