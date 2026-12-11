@@ -12,4 +12,11 @@ def chunk_id(chunk):
 
 
 def ingest(store, chunks):
+    sources = {chunk.metadata.get("source") for chunk in chunks}
+    if None in sources:
+        raise ValueError("every chunk needs a 'source' in its metadata")
+
+    for source in sources:
+        store.delete(where={"source": source})
+
     store.add_documents(chunks, ids=[chunk_id(chunk) for chunk in chunks])
