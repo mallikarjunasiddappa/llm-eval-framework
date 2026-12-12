@@ -26,3 +26,27 @@ def classify(hit, correct):
     if correct:
         return "correct_by_luck"
     return "retrieval_failure"
+
+
+def format_docs(docs):
+    return "\n\n".join(doc.page_content for doc in docs)
+
+def run_case(case, retriever, answer_chain):
+    question = case["question"]
+    docs = retriever.invoke(question)
+    retrieved = [doc.page_content for doc in docs]
+    answer = answer_chain.invoke({"context": format_docs(docs), "question": question})
+
+    hit = retrieval_hit(retrieved, case["expected_chunk"])
+    correct = answer_correct(answer, case["expected_any"])
+
+    return {
+        "id": case["id"],
+        "type": case["type"],
+        "question": question,
+        "retrieved": retrieved,
+        "answer": answer,
+        "hit": hit,
+        "correct": correct,
+        "result": classify(hit, correct),
+    }

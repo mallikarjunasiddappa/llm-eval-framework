@@ -1,9 +1,25 @@
 import pytest
+from langchain_core.documents import Document
 
-from ai_qa.rag.evaluation import answer_correct, classify, retrieval_hit
+from ai_qa.rag.evaluation import answer_correct, classify, retrieval_hit, run_case
 
 RETRIEVED = ["3. Refunds\n| Gift card | A new gift card is sent by email within 1 working day |",
              "Q: Can I get my money back in cash?\nA: No."]
+
+class FakeRetriever:
+    def __init__(self, texts):
+        self.texts = texts
+
+    def invoke(self, question):
+        return [Document(page_content=text) for text in self.texts]
+
+
+class FakeChain:
+    def __init__(self, answer):
+        self.answer = answer
+
+    def invoke(self, question):
+        return self.answer
 
 
 def test_hit_when_expected_text_is_in_a_retrieved_chunk():
@@ -39,3 +55,25 @@ def test_11_working_days_does_not_match_1_working_day():
 ])
 def test_classify(hit, correct, expected):
     assert classify(hit, correct) == expected
+
+def test_run_case_reports_generation_failure_when_right_chunk_but_wrong_answer():
+    # 1. the test case (like one entry in rag_eval_set.json)
+    case = {
+        "id": "gift_card_refund",
+        "type": "normal",
+        "question": "I paid with a gift card. How long does my refund take?",
+        "expected_any": ["1 working day", "one working day"],
+        "expected_chunk": ["A new gift card is sent"],
+    }
+
+    # 2. fakes: the retriever finds the right chunk, the model refuses anyway
+    retriever = FakeRetriever(["3. Refunds\n| Gift card | A new gift card is sent by email within 1 working day |"])
+    chain = FakeChain("I don't know.")
+
+    # 3. run the case
+    trace = run_case(case, retriever, chain)
+
+    # 4. check the trace
+    assert trace["hit"] is True
+    assert trace["correct"] is False
+    assert trace["result"] == "generation_failure"
