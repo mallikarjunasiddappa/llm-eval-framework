@@ -5,30 +5,16 @@ import json
 from collections import Counter
 
 from dotenv import load_dotenv
-from langchain_core.output_parsers import StrOutputParser
-from langchain_core.prompts import ChatPromptTemplate
-from langchain_core.vectorstores import InMemoryVectorStore
-from langchain_openai import ChatOpenAI, OpenAIEmbeddings
-
-from ai_qa.llm import DEFAULT_MODEL
 from ai_qa.rag.evaluation import run_case
-from ai_qa.rag.filters import is_current
 from ai_qa.rag.loading import load_chunks
-from ai_qa.rag.pipeline import RAG_INSTRUCTIONS
+from ai_qa.rag.system import build_rag
 
 load_dotenv()
 
 with open("data/rag_eval_set.json", encoding="utf-8") as file:
     CASES = json.load(file)
 
-store = InMemoryVectorStore.from_documents(load_chunks(), OpenAIEmbeddings(model="text-embedding-3-small"))
-retriever = store.as_retriever(search_kwargs={"k": 3, "filter": is_current})
-
-template = ChatPromptTemplate.from_messages([
-    ("system", RAG_INSTRUCTIONS),
-    ("human", "Context:\n{context}\n\nQuestion: {question}"),
-])
-answer_chain = template | ChatOpenAI(model=DEFAULT_MODEL, temperature=0) | StrOutputParser()
+retriever, answer_chain = build_rag(load_chunks())
 
 traces = [run_case(case, retriever, answer_chain) for case in CASES]
 
