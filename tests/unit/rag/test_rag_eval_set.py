@@ -23,6 +23,11 @@ def test_case_is_well_formed(case):
     assert case["type"] in KNOWN_TYPES, f"unknown type {case['type']!r}"
     assert case["question"].strip(), "empty question"
     assert case["expected_any"], "expected_any is empty"
+    assert case["expected_output"].strip(), "expected_output is empty"
+    output = case["expected_output"].lower()
+    assert any(phrase.lower() in output for phrase in case["expected_any"]), (
+        f"no expected_any phrase {case['expected_any']} in expected_output {case['expected_output']!r}"
+    )
     if case["type"] == "not_in_docs":
         assert case["expected_chunk"] == [], "not_in_docs must have no expected_chunk"
     else:
