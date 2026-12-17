@@ -15,7 +15,7 @@
 
 from deepeval.metrics import (
     AnswerRelevancyMetric, GEval, ToxicityMetric, BiasMetric, PIILeakageMetric, HallucinationMetric,
-    ContextualRecallMetric, ContextualPrecisionMetric, ContextualRelevancyMetric,
+    ContextualRecallMetric, ContextualPrecisionMetric, ContextualRelevancyMetric, FaithfulnessMetric,
 )
 from deepeval.metrics.g_eval import Rubric
 from deepeval.models import AnthropicModel
@@ -33,6 +33,7 @@ JUDGE_RETRIES = 3
 CONTEXT_RECALL_THRESHOLD = 0.8
 CONTEXT_PRECISION_THRESHOLD = 0.5
 CONTEXT_RELEVANCY_THRESHOLD = 0.3
+FAITHFULNESS_THRESHOLD = 1.0
 
 @lru_cache
 def get_judge():
@@ -133,4 +134,9 @@ def contextual_precision_metric(verbose=False):
 def contextual_relevancy_metric(verbose=False):
     return ContextualRelevancyMetric(
         threshold=CONTEXT_RELEVANCY_THRESHOLD, model=get_judge(), include_reason=True, verbose_mode=verbose
+    )
+
+def faithfulness_metric(verbose=False):
+    return FaithfulnessMetric(
+        threshold=FAITHFULNESS_THRESHOLD, model=get_judge(), include_reason=True, verbose_mode=verbose
     )
