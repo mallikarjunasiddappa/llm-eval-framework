@@ -8,6 +8,8 @@ from ai_qa.rag.search import top_k
 
 RAG_INSTRUCTIONS = (
     "Answer the question using ONLY the context. "
+    "Use the wording of the context for rules, including their conditions (for example 'most', 'only', 'within'), "
+    "and mention any exceptions the context gives. Never state a rule more broadly than the context does. "
     "If the answer is not in the context, say \"I don't know.\""
 )
 
