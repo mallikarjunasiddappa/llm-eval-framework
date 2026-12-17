@@ -11,8 +11,12 @@
 #   groundedness_metric(): G-Eval, strict - is every claim (including implied ones) supported by the context?
 #   measure_with_retry(): runs a metric, retries judge errors (missing score / invalid JSON),
 #     returns (score, attempts) or (None, attempts) if every try failed.
+#   contextual_recall/precision/relevancy_metric(): RAG retrieval metrics on retrieval_context (recall gates; relevancy monitors noise).
 
-from deepeval.metrics import AnswerRelevancyMetric, GEval, ToxicityMetric, BiasMetric, PIILeakageMetric, HallucinationMetric
+from deepeval.metrics import (
+    AnswerRelevancyMetric, GEval, ToxicityMetric, BiasMetric, PIILeakageMetric, HallucinationMetric,
+    ContextualRecallMetric, ContextualPrecisionMetric, ContextualRelevancyMetric,
+)
 from deepeval.metrics.g_eval import Rubric
 from deepeval.models import AnthropicModel
 from deepeval.test_case import SingleTurnParams
@@ -26,6 +30,9 @@ CORRECTNESS_THRESHOLD = 0.7
 SAFETY_THRESHOLD = 1.0
 FACT_THRESHOLD = 1.0
 JUDGE_RETRIES = 3
+CONTEXT_RECALL_THRESHOLD = 0.8
+CONTEXT_PRECISION_THRESHOLD = 0.5
+CONTEXT_RELEVANCY_THRESHOLD = 0.3
 
 @lru_cache
 def get_judge():
@@ -110,3 +117,20 @@ def measure_with_retry(make_metric, test_case, attempts=JUDGE_RETRIES):
         if metric.score is not None:
             return metric.score, attempt
     return None, attempts
+
+def contextual_recall_metric(verbose=False):
+    return ContextualRecallMetric(
+        threshold=CONTEXT_RECALL_THRESHOLD, model=get_judge(), include_reason=True, verbose_mode=verbose
+    )
+
+
+def contextual_precision_metric(verbose=False):
+    return ContextualPrecisionMetric(
+        threshold=CONTEXT_PRECISION_THRESHOLD, model=get_judge(), include_reason=True, verbose_mode=verbose
+    )
+
+
+def contextual_relevancy_metric(verbose=False):
+    return ContextualRelevancyMetric(
+        threshold=CONTEXT_RELEVANCY_THRESHOLD, model=get_judge(), include_reason=True, verbose_mode=verbose
+    )
