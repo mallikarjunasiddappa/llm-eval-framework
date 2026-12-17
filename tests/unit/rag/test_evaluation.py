@@ -92,3 +92,16 @@ def test_rr_is_0_when_no_chunk_is_correct():
 
 def test_rr_is_none_when_nothing_to_find():
     assert reciprocal_rank(RETRIEVED, []) is None
+    
+
+def test_answer_with_phrase_is_correct():
+    assert answer_correct("You can return most products within 14 days of delivery.", ["14 days"]) is True
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason="Known limitation: the string check ignores negation, so 'cannot … 14 days' still matches. "
+           "LLM judges must catch this (task 10, step 6b).",
+)
+def test_negated_answer_is_not_correct():
+    assert answer_correct("You cannot return products within 14 days of delivery.", ["14 days"]) is False
