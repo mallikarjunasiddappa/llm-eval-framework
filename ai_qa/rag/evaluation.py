@@ -10,6 +10,14 @@ def retrieval_hit(retrieved_texts, expected_chunk):
         return None
     return any(expected in text for text in retrieved_texts for expected in expected_chunk)
 
+def reciprocal_rank(retrieved_texts, expected_chunk):
+    if not expected_chunk:
+        return None
+    for rank, text in enumerate(retrieved_texts, start=1):
+        if any(expected in text for expected in expected_chunk):
+            return 1 / rank
+    return 0.0
+
 
 def answer_correct(answer, expected_any):
     answer = answer.lower()

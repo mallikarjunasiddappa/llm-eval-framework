@@ -1,7 +1,7 @@
 import pytest
 from langchain_core.documents import Document
 
-from ai_qa.rag.evaluation import answer_correct, classify, retrieval_hit, run_case
+from ai_qa.rag.evaluation import answer_correct, classify, reciprocal_rank, retrieval_hit, run_case
 
 RETRIEVED = ["3. Refunds\n| Gift card | A new gift card is sent by email within 1 working day |",
              "Q: Can I get my money back in cash?\nA: No."]
@@ -77,3 +77,18 @@ def test_run_case_reports_generation_failure_when_right_chunk_but_wrong_answer()
     assert trace["hit"] is True
     assert trace["correct"] is False
     assert trace["result"] == "generation_failure"
+
+def test_rr_is_1_when_first_chunk_is_correct():
+    assert reciprocal_rank(RETRIEVED, ["A new gift card is sent"]) == 1.0
+
+
+def test_rr_is_half_when_second_chunk_is_correct():
+    assert reciprocal_rank(RETRIEVED, ["Can I get my money back in cash?"]) == 0.5
+
+
+def test_rr_is_0_when_no_chunk_is_correct():
+    assert reciprocal_rank(RETRIEVED, ["within 14 days of delivery"]) == 0.0
+
+
+def test_rr_is_none_when_nothing_to_find():
+    assert reciprocal_rank(RETRIEVED, []) is None
