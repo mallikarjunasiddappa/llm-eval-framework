@@ -8,6 +8,8 @@ from ai_qa.rag.loading import load_chunks
 from ai_qa.rag.system import build_rag
 from ai_qa.rag.evaluation import run_case
 
+pytestmark = pytest.mark.llm
+
 load_dotenv()
 with open("data/rag_eval_set.json", encoding="utf-8") as file:
     CASES = [c for c in json.load(file) if c["type"] != "not_in_docs"]
