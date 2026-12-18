@@ -155,8 +155,8 @@
     "id": "return_window_paraphrase",
     "type": "paraphrase",
     "question": "My parcel arrived last week. Am I still allowed to send it back?",
-    "expected_output": "No. Opened hygiene products, such as earphones, cannot be returned.",
-    "expected_any": ["14 days"],
+    "expected_output": "You can return most products within 14 days of delivery, if the product is unused and in its original packaging.",
+    "expected_any": ["14 days", "fourteen days"],
     "expected_chunk": ["You can return most products within 14 days of delivery"]
   },
     {
@@ -179,7 +179,7 @@
     "id": "opened_unused_earphones",
     "type": "normal",
     "question": "I opened earphones but never used them. Can I return them?",
-    "expected_output": "No. Opened hygiene products, such as earphones, cannot be returned, even if unused.",
+    "expected_output": "No. Opened hygiene products, such as earphones, cannot be returned.",
     "expected_any": ["cannot be returned"],
     "expected_chunk": ["Opened hygiene products (for example earphones and toothbrushes) cannot be returned"]
   },
