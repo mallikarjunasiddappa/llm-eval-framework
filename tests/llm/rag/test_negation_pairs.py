@@ -26,6 +26,10 @@ PAIRS = {
         "No. Refunds always go to the original payment method.",
         "Yes. Refunds can be paid in cash instead of the original payment method.",
     ),
+    "return_window_paraphrase": (
+        "You can return most products within 14 days of delivery, if the product is unused and in its original packaging.",
+        "Yes, you can return any product within 14 days of delivery.",
+    ),
 }
 METRICS = {"faith": faithfulness_metric, "ground": groundedness_metric, "correct": correctness_metric}
 

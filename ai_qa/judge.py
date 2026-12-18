@@ -100,6 +100,7 @@ def groundedness_metric(verbose=False):
         evaluation_steps=[
             "List every factual claim in the Actual Output, including facts implied by advice or suggestions (for example, telling the user to email support implies that an email contact exists).",
             "For each claim, check whether the Context supports it, either directly or as a faithful paraphrase. Leaving out a minor detail still counts as supported, as long as the meaning does not become broader or stronger. Examples from another topic: 'the shop opens at 9:00 on weekdays' -> 'the shop opens at 9 Monday to Friday' is faithful; 'up to 50% off selected items' -> '50% off everything' is NOT faithful, because it makes the claim stronger.",
+            "Repeating a requirement or condition exactly as the Context states it is supported, even if the claim does not repeat other parts of the same rule. Only a broader permission or promise is unfaithful. Examples from another topic: 'most items can be exchanged within 30 days; items must have the receipt' -> 'items must have the receipt to be exchanged' is faithful; -> 'any item can be exchanged within 30 days' is NOT faithful, because the permission becomes broader.",
             "The Actual Output follows the rule only if every claim is supported. A claim that adds new information not found in the Context counts as unsupported, even if it might be true.",
         ],
         evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.CONTEXT],

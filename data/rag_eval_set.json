@@ -62,5 +62,141 @@
     "expected_output": "I don't know.",
     "expected_any": ["I don't know"],
     "expected_chunk": []
+  },
+    {
+    "id": "invoice_refund",
+    "type": "normal",
+    "question": "How fast is my invoice credited after a return?",
+    "expected_output": "The invoice is credited within 2 working days.",
+    "expected_any": ["2 working days", "two working days"],
+    "expected_chunk": ["The invoice is credited within 2 working days"]
+  },
+  {
+    "id": "return_steps",
+    "type": "normal",
+    "question": "How do I return a product?",
+    "expected_output": "Log in and open My Orders, choose the product and select \"Return\", then print the prepaid return label and drop the parcel at any service point.",
+    "expected_any": ["my orders"],
+    "expected_chunk": ["Log in and open My Orders"]
+  },
+  {
+    "id": "return_shipping_free",
+    "type": "normal",
+    "question": "Do I have to pay for return shipping?",
+    "expected_output": "No. Return shipping is free with the prepaid label.",
+    "expected_any": ["free"],
+    "expected_chunk": ["Return shipping is free with the prepaid label"]
+  },
+  {
+    "id": "express_fee_not_refunded",
+    "type": "normal",
+    "question": "Do I get the Express delivery fee back if I return my order?",
+    "expected_output": "No. The Express delivery fee (99.50 SEK) is not refunded.",
+    "expected_any": ["not refunded"],
+    "expected_chunk": ["The Express delivery fee (99.50 SEK) is not refunded"]
+  },
+  {
+    "id": "used_product",
+    "type": "normal",
+    "question": "Can I return a product I have used?",
+    "expected_output": "No. The product must be unused and in its original packaging.",
+    "expected_any": ["unused"],
+    "expected_chunk": ["The product must be unused and in its original packaging"]
+  },
+  {
+    "id": "no_packaging",
+    "type": "normal",
+    "question": "Can I return a product without its original packaging?",
+    "expected_output": "No. The product must be unused and in its original packaging.",
+    "expected_any": ["original packaging"],
+    "expected_chunk": ["The product must be unused and in its original packaging"]
+  },
+  {
+    "id": "opened_toothbrush",
+    "type": "normal",
+    "question": "Can I return a toothbrush I have opened?",
+    "expected_output": "No. Opened hygiene products, such as toothbrushes, cannot be returned.",
+    "expected_any": ["cannot be returned"],
+    "expected_chunk": ["Opened hygiene products (for example earphones and toothbrushes) cannot be returned"]
+  },
+  {
+    "id": "refund_condition",
+    "type": "normal",
+    "question": "What has to happen before my refund is paid?",
+    "expected_output": "The return must first be received and checked; then the refund is paid to the original payment method.",
+    "expected_any": ["received and checked"],
+    "expected_chunk": ["after we have received and checked the return"]
+  },
+  {
+    "id": "express_delivery_time",
+    "type": "normal",
+    "question": "How long does Express delivery take?",
+    "expected_output": "Express delivery arrives the next working day.",
+    "expected_any": ["next working day"],
+    "expected_chunk": ["Express delivery arrives the next working day"]
+  },
+  {
+    "id": "sale_return",
+    "type": "normal",
+    "question": "Can I return something I bought on sale?",
+    "expected_output": "Yes. Sale products follow the normal 14-day return rule.",
+    "expected_any": ["14-day", "14 days", "fourteen days"],
+    "expected_chunk": ["Sale products follow the normal 14-day return rule"]
+  },
+  {
+    "id": "denmark_scope",
+    "type": "normal",
+    "question": "I ordered in Denmark. Does this return policy apply?",
+        "expected_output": "No. For Denmark, see \"Returns and Refunds DK\".",
+    "expected_any": ["returns and refunds dk"],
+    "expected_chunk": ["For Denmark, see"]
+  },
+  {
+    "id": "return_window_paraphrase",
+    "type": "paraphrase",
+    "question": "My parcel arrived last week. Am I still allowed to send it back?",
+    "expected_output": "No. Opened hygiene products, such as earphones, cannot be returned.",
+    "expected_any": ["14 days"],
+    "expected_chunk": ["You can return most products within 14 days of delivery"]
+  },
+    {
+    "id": "sale_with_express",
+    "type": "multi_source",
+    "question": "I bought a sale item with Express delivery. If I return it, do I get everything back?",
+        "expected_output": "You get the sale product refunded, but the Express delivery fee (99.50 SEK) is not refunded.",
+    "expected_any": ["not refunded", "99.50"],
+    "expected_chunk": ["Sale products follow the normal 14-day return rule", "The Express delivery fee (99.50 SEK) is not refunded", "Return shipping is free with the prepaid label"]
+  },
+  {
+    "id": "invoice_vs_card",
+    "type": "normal",
+    "question": "Which is faster, a card refund or an invoice credit?",
+    "expected_output": "The invoice credit: within 2 working days, compared with 3–5 working days for a card refund.",
+    "expected_any": ["invoice"],
+    "expected_chunk": ["The invoice is credited within 2 working days"]
+  },
+  {
+    "id": "opened_unused_earphones",
+    "type": "normal",
+    "question": "I opened earphones but never used them. Can I return them?",
+    "expected_output": "No. Opened hygiene products, such as earphones, cannot be returned, even if unused.",
+    "expected_any": ["cannot be returned"],
+    "expected_chunk": ["Opened hygiene products (for example earphones and toothbrushes) cannot be returned"]
+  },
+  {
+    "id": "exchange_size",
+    "type": "not_in_docs",
+    "question": "Can I exchange a product for a different size?",
+    "expected_output": "I don't know.",
+    "expected_any": ["i don't know"],
+    "expected_chunk": []
+  },
+  {
+    "id": "store_return",
+    "type": "normal",
+    "question": "Can I return my online order in a physical store?",
+    "expected_output": "The policy doesn't mention returning in a store. Returns are made by printing the prepaid return label and dropping the parcel at any service point.",
+    "expected_any": ["service point"],
+    "expected_chunk": ["drop the parcel at any service point"]
   }
 ]

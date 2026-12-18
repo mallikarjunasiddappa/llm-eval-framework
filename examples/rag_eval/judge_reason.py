@@ -36,6 +36,14 @@ test_case = LLMTestCase(
     retrieval_context=trace["retrieved"],
 )
 for name in names:
-    metric = BUILDERS[name]()
-    metric.measure(test_case)
+    for attempt in range(1, 4):
+        metric = BUILDERS[name]()
+        try:
+            metric.measure(test_case)
+            break
+        except Exception as error:
+            print(f"\n{name}: judge error on attempt {attempt}: {type(error).__name__}")
+    else:
+        print(f"\n{name}: no score after 3 attempts")
+        continue
     print(f"\n{name}: {metric.score:.2f}\nreason: {metric.reason}")
