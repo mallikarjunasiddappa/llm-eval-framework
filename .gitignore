@@ -5,3 +5,4 @@ __pycache__/
 .vscode/
 .deepeval/
 chroma_db/
+data/rag_synthetic.json
