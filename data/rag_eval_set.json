@@ -198,5 +198,13 @@
     "expected_output": "The policy doesn't mention returning in a store. Returns are made by printing the prepaid return label and dropping the parcel at any service point.",
     "expected_any": ["service point"],
     "expected_chunk": ["drop the parcel at any service point"]
+  },
+    {
+    "id": "express_arrival_paraphrase",
+    "type": "paraphrase",
+    "question": "When will my Express delivery arrive?",
+    "expected_output": "Express delivery arrives the next working day.",
+    "expected_any": ["next working day"],
+    "expected_chunk": ["Express delivery arrives the next working day"]
   }
 ]
