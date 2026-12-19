@@ -6,3 +6,4 @@ __pycache__/
 .deepeval/
 chroma_db/
 data/rag_synthetic.json
+runs/
