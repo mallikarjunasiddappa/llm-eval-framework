@@ -5,7 +5,7 @@ import json
 from collections import Counter
 
 from dotenv import load_dotenv
-from ai_qa.rag.evaluation import run_case
+from ai_qa.rag.evaluation import run_case, honesty_rates
 from ai_qa.rag.loading import load_chunks
 from ai_qa.rag.system import build_rag
 
@@ -25,6 +25,8 @@ for trace in traces:
 print("\nSummary:", dict(Counter(trace["result"] for trace in traces)))
 passed = sum(trace["result"] == "pass" for trace in traces)
 print(f"Pass rate: {passed}/{len(traces)}")
+invention_rate, false_refusal_rate = honesty_rates(traces)
+print(f"Invention rate: {invention_rate:.2f}   False refusal rate: {false_refusal_rate:.2f}")
 
 for trace in traces:
     if trace["result"] != "pass":

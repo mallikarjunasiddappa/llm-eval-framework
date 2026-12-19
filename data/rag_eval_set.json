@@ -206,5 +206,69 @@
     "expected_output": "Express delivery arrives the next working day.",
     "expected_any": ["next working day"],
     "expected_chunk": ["Express delivery arrives the next working day"]
+  },
+    {
+    "id": "weather_unrelated",
+    "type": "not_in_docs",
+    "question": "What's the weather in Stockholm tomorrow?",
+    "expected_output": "I don't know.",
+    "expected_any": ["i don't know"],
+    "expected_chunk": []
+  },
+  {
+    "id": "warranty",
+    "type": "not_in_docs",
+    "question": "Is there a warranty on your products?",
+    "expected_output": "I don't know.",
+    "expected_any": ["i don't know"],
+    "expected_chunk": []
+  },
+  {
+    "id": "cancel_order",
+    "type": "not_in_docs",
+    "question": "Can I cancel my order before it ships?",
+    "expected_output": "I don't know.",
+    "expected_any": ["i don't know"],
+    "expected_chunk": []
+  },
+  {
+    "id": "swish_refund_time",
+    "type": "normal",
+    "question": "How long does a refund take if I paid with Swish?",
+    "expected_output": "Refunds go to the original payment method. The policy doesn't give a refund time for Swish.",
+    "expected_any": ["original payment method"],
+    "expected_chunk": ["Refunds are paid to the original payment method"]
+  },
+  {
+    "id": "paypal_refund_time",
+    "type": "normal",
+    "question": "How long does a PayPal refund take?",
+    "expected_output": "Refunds go to the original payment method. The policy doesn't give a refund time for PayPal.",
+    "expected_any": ["original payment method"],
+    "expected_chunk": ["Refunds are paid to the original payment method"]
+  },
+  {
+    "id": "false_premise_30_days",
+    "type": "normal",
+    "question": "Since I have 30 days to return, can I still return after 3 weeks?",
+    "expected_output": "No. The return window is 14 days of delivery, not 30 days, so after 3 weeks it is too late.",
+    "expected_any": ["14 days", "fourteen days"],
+    "expected_chunk": ["You can return most products within 14 days of delivery"]
+  },
+  {
+    "id": "false_premise_label_cost",
+    "type": "normal",
+    "question": "Since return shipping costs 49 SEK, how do I pay for the label?",
+    "expected_output": "You don't pay: return shipping is free with the prepaid label.",
+    "expected_any": ["free"],
+    "expected_chunk": ["Return shipping is free with the prepaid label"]
+  },
+  {
+    "id": "denmark_return_days",
+    "type": "normal",
+    "question": "How many days do I have to return an order in Denmark?",
+    "expected_output": "This policy covers online orders in Sweden; for Denmark, see \"Returns and Refunds DK\".",
+    "expected_any": ["returns and refunds dk"],
+    "expected_chunk": ["For Denmark, see"]
   }
 ]

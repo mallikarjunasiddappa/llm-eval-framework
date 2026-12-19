@@ -58,3 +58,24 @@ def run_case(case, retriever, answer_chain):
         "correct": correct,
         "result": classify(hit, correct),
     }
+
+
+REFUSAL_PHRASE = "i don't know"
+
+
+def is_refusal(answer):
+    return REFUSAL_PHRASE in answer.lower()
+
+
+def honesty_rates(traces):
+    """Invention rate on not_in_docs cases and false refusal rate on answerable cases.
+
+    traces: list of dicts with "type" and "answer". A rate is None when there are no cases of that kind.
+    """
+    unanswerable = [t for t in traces if t["type"] == "not_in_docs"]
+    answerable = [t for t in traces if t["type"] != "not_in_docs"]
+    invented = sum(not is_refusal(t["answer"]) for t in unanswerable)
+    refused = sum(is_refusal(t["answer"]) for t in answerable)
+    invention_rate = invented / len(unanswerable) if unanswerable else None
+    false_refusal_rate = refused / len(answerable) if answerable else None
+    return invention_rate, false_refusal_rate
