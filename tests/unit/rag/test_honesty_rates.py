@@ -1,6 +1,7 @@
 from ai_qa.rag.evaluation import honesty_rates, is_refusal
 from ai_qa.rag.pipeline import RAG_INSTRUCTIONS
 from ai_qa.rag.evaluation import REFUSAL_PHRASE
+import pytest
 
 
 def test_refusal_on_not_in_docs_is_no_invention():
@@ -31,13 +32,14 @@ def test_rates_are_fractions():
     traces = [
         {"type": "not_in_docs", "answer": "I don't know."},
         {"type": "not_in_docs", "answer": "Yes, a 2-year warranty."},
+        {"type": "not_in_docs", "answer": "Yes, you can cancel any time."},
         {"type": "normal", "answer": "I don't know."},
         {"type": "normal", "answer": "Return shipping is free."},
         {"type": "paraphrase", "answer": "Within 14 days of delivery."},
         {"type": "multi_source", "answer": "The Express fee is not refunded."},
     ]
     invention_rate, false_refusal_rate = honesty_rates(traces)
-    assert invention_rate == 0.5
+    assert invention_rate == pytest.approx(2 / 3)
     assert false_refusal_rate == 0.25
 
 
