@@ -35,7 +35,7 @@ async def ragas_scores(rows):
     llm = llm_factory("claude-haiku-5-5", provider="anthropic", client=AsyncAnthropic())
     embeddings = embedding_factory("openai", model="text-embedding-3-small", client=AsyncOpenAI())
     faith = Faithfulness(llm=llm)
-    relev = AnswerRelevancy(llm=llm, embeddings=embeddings)
+    relev = AnswerRelevancy(llm=llm, embeddings=embeddings) # type: ignore[arg-type]
     results = []
     for question, answer, chunks in rows:
         f = await faith.ascore(user_input=question, response=answer, retrieved_contexts=chunks)
