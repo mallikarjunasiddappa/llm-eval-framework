@@ -12,7 +12,7 @@ from ai_qa.rag.pipeline import RAG_INSTRUCTIONS
 from ai_qa.rag.system import build_rag
 from ai_qa.rag.evaluation import run_case
 from langchain_openai import ChatOpenAI
-from ai_qa.llm import DEFAULT_MODEL
+from ai_qa.llm import DEFAULT_MODEL, REASONING_EFFORT
 from ai_qa.rag.embeddings import EMBED_MODEL
 
 load_dotenv()
@@ -32,6 +32,7 @@ run = {
     "model": DEFAULT_MODEL,
     "served_model": ChatOpenAI(model=DEFAULT_MODEL).invoke("Say OK").response_metadata.get("model_name"),
     "embed_model": EMBED_MODEL,
+    "reasoning_effort": REASONING_EFFORT,
     "cases": len(CASES),
     "passed": sum(r["result"] == "pass" for r in results),
     "results": results,
