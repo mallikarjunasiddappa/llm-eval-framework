@@ -61,3 +61,6 @@ def test_other_refusal_wording_is_not_detected():
 def test_prompt_uses_the_refusal_phrase_the_metric_detects():
     # honesty_rates only recognises this exact phrase; the prompt must tell the bot to use it
     assert REFUSAL_PHRASE in RAG_INSTRUCTIONS.lower()
+
+def test_curly_apostrophe_refusal_is_detected():
+    assert is_refusal("I don’t know.")

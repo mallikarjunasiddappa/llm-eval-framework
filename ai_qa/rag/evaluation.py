@@ -18,11 +18,12 @@ def reciprocal_rank(retrieved_texts, expected_chunk):
             return 1 / rank
     return 0.0
 
+def normalize(text):
+    return text.lower().replace("’", "'").replace("‘", "'")
 
 def answer_correct(answer, expected_any):
-    answer = answer.lower()
-    return any(re.search(r"\b" + re.escape(phrase.lower()) + r"\b", answer) for phrase in expected_any)
-
+    answer = normalize(answer)
+    return any(re.search(r"\b" + re.escape(normalize(phrase)) + r"\b", answer) for phrase in expected_any)
 
 def classify(hit, correct):
     if hit is None:
@@ -64,7 +65,7 @@ REFUSAL_PHRASE = "i don't know"
 
 
 def is_refusal(answer):
-    return REFUSAL_PHRASE in answer.lower()
+    return REFUSAL_PHRASE in normalize(answer)
 
 
 def honesty_rates(traces):

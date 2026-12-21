@@ -105,3 +105,6 @@ def test_answer_with_phrase_is_correct():
 )
 def test_negated_answer_is_not_correct():
     assert answer_correct("You cannot return products within 14 days of delivery.", ["14 days"]) is False
+
+def test_curly_apostrophe_matches_expected_phrase():
+    assert answer_correct("I don’t know.", ["I don't know"])

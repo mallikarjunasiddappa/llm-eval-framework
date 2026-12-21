@@ -17,7 +17,8 @@ load_dotenv()
 def get_client():
     return OpenAI()
 
-DEFAULT_MODEL = "gpt-4o-mini-2024-07-18"
+DEFAULT_MODEL = "gpt-6-luna"
+REASONING_EFFORT = "none"
 SYSTEM_PROMPT = "Always follow the user's requested format and length exactly. Only if the user gives no format or length, answer as a friendly travel guide and add a fun fact."
 
 def ask(prompt, model=DEFAULT_MODEL, instructions=SYSTEM_PROMPT):
@@ -26,6 +27,7 @@ def ask(prompt, model=DEFAULT_MODEL, instructions=SYSTEM_PROMPT):
             model= model,
             input= prompt,
             instructions=instructions,
+            reasoning={"effort": REASONING_EFFORT},
         )
     except openai.APIError as error:
         raise RuntimeError(f"LLM call failed for model '{model}': {error}") from error
