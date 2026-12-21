@@ -18,7 +18,7 @@ TEMPLATE = ChatPromptTemplate.from_messages([
 ])
 
 
-def build_rag(chunks, k=3):
+def build_rag(chunks, k=3, template=TEMPLATE):
     store = InMemoryVectorStore.from_documents(chunks, OpenAIEmbeddings(model=EMBED_MODEL))
     retriever = store.as_retriever(search_kwargs={"k": k, "filter": is_current})
     answer_chain = TEMPLATE | ChatOpenAI(model=DEFAULT_MODEL, temperature=0) | StrOutputParser()
