@@ -11,6 +11,9 @@ from ai_qa.rag.loading import load_chunks
 from ai_qa.rag.pipeline import RAG_INSTRUCTIONS
 from ai_qa.rag.system import build_rag
 from ai_qa.rag.evaluation import run_case
+from langchain_openai import ChatOpenAI
+from ai_qa.llm import DEFAULT_MODEL
+from ai_qa.rag.embeddings import EMBED_MODEL
 
 load_dotenv()
 with open("data/rag_eval_set.json", encoding="utf-8") as file:
@@ -26,6 +29,9 @@ run = {
     "timestamp": datetime.now().isoformat(timespec="seconds"),
     "git_commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip(),
     "prompt_sha": hashlib.sha256(RAG_INSTRUCTIONS.encode()).hexdigest()[:12],
+    "model": DEFAULT_MODEL,
+    "served_model": ChatOpenAI(model=DEFAULT_MODEL).invoke("Say OK").response_metadata.get("model_name"),
+    "embed_model": EMBED_MODEL,
     "cases": len(CASES),
     "passed": sum(r["result"] == "pass" for r in results),
     "results": results,

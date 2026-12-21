@@ -22,9 +22,9 @@ old, new = load(old_path), load(new_path)
 
 print(f"old: {old_path}  {old['passed']}/{old['cases']}  commit {old['git_commit']}  prompt {old['prompt_sha']}")
 print(f"new: {new_path}  {new['passed']}/{new['cases']}  commit {new['git_commit']}  prompt {new['prompt_sha']}")
-for key in ("git_commit", "prompt_sha", "cases"):
-    if old[key] != new[key]:
-        print(f"  CHANGED {key}: {old[key]} -> {new[key]}")
+for key in ("git_commit", "prompt_sha", "cases", "model", "served_model", "embed_model"):
+    if old.get(key) != new.get(key):
+        print(f"  CHANGED {key}: {old.get(key)} -> {new.get(key)}")
 
 old_by_id = {r["id"]: r for r in old["results"]}
 new_by_id = {r["id"]: r for r in new["results"]}
