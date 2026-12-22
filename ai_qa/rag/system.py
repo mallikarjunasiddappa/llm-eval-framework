@@ -17,7 +17,7 @@ TEMPLATE = ChatPromptTemplate.from_messages([
     ("human", "Context:\n{context}\n\nQuestion: {question}"),
 ])
 
-TOP_K = 3
+TOP_K = 5
 
 def build_rag(chunks, k=None, template=TEMPLATE):
     if k is None:

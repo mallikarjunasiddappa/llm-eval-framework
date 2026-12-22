@@ -13,7 +13,7 @@ groups = defaultdict(list)
 for path in sorted(Path("runs").glob("run_*.json")):
     run = json.loads(path.read_text(encoding="utf-8"))
     if run.get("model") == "gpt-6-luna":
-        groups[run["prompt_sha"]].append(run)
+        groups[(run["prompt_sha"], run.get("top_k"))].append(run)
 for prompt, runs in groups.items():
     passes = defaultdict(int)
     counts = []
