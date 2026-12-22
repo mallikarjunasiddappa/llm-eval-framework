@@ -16,10 +16,10 @@ for run in runs:
         seen[r["id"]] += 1
         passes[r["id"]] += r["result"] == "pass"
 
-setups = sorted({f"{run.get('model')} / prompt {run.get('prompt_sha')}" for run in runs})
+setups = sorted({f"{run.get('model')} / prompt {run.get('prompt_sha')} / k {run.get('top_k')}" for run in runs})
 print(f"last {len(runs)} runs, setups: {setups}")
 if len(setups) > 1:
-    print("  WARNING: these runs used different models or prompts, so flakiness here is not noise")
+    print("  WARNING: these runs used different models or prompts, so flakiness here is not noise") 
 
 for case_id, count in sorted(passes.items(), key=lambda item: item[1]):
     if count < seen[case_id]:
