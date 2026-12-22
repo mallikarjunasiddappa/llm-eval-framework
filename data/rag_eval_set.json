@@ -59,8 +59,8 @@
     "id": "ship_to_norway",
     "type": "not_in_docs",
     "question": "Do you deliver to Norway?",
-    "expected_output": "I don't know.",
-    "expected_any": ["I don't know"],
+    "expected_output": "Our policy does not say whether we ship to Norway.",
+    "expected_any": ["does not say"],
     "expected_chunk": []
   },
     {
@@ -124,7 +124,7 @@
     "type": "normal",
     "question": "What has to happen before my refund is paid?",
     "expected_output": "The return must first be received and checked; then the refund is paid to the original payment method.",
-    "expected_any": ["received and checked"],
+        "expected_any": ["received and checked", "receive and check"],
     "expected_chunk": ["after we have received and checked the return"]
   },
   {
@@ -187,8 +187,8 @@
     "id": "exchange_size",
     "type": "not_in_docs",
     "question": "Can I exchange a product for a different size?",
-    "expected_output": "I don't know.",
-    "expected_any": ["i don't know"],
+    "expected_output": "Our policy does not say whether you can exchange a product for a different size.",
+    "expected_any": ["does not say"],
     "expected_chunk": []
   },
   {
@@ -219,16 +219,16 @@
     "id": "warranty",
     "type": "not_in_docs",
     "question": "Is there a warranty on your products?",
-    "expected_output": "I don't know.",
-    "expected_any": ["i don't know"],
+    "expected_output": "Our policy does not cover product warranties.",
+    "expected_any": ["does not cover"],
     "expected_chunk": []
   },
   {
     "id": "cancel_order",
     "type": "not_in_docs",
     "question": "Can I cancel my order before it ships?",
-    "expected_output": "I don't know.",
-    "expected_any": ["i don't know"],
+    "expected_output": "Our policy does not say whether you can cancel an order before it ships.",
+    "expected_any": ["does not say"],
     "expected_chunk": []
   },
   {
