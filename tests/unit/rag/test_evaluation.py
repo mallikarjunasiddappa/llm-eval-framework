@@ -108,3 +108,10 @@ def test_negated_answer_is_not_correct():
 
 def test_curly_apostrophe_matches_expected_phrase():
     assert answer_correct("I don’t know.", ["I don't know"])
+
+
+def test_not_in_docs_case_passes_on_any_refusal_wording():
+    case = {"id": "cancel_order", "type": "not_in_docs", "question": "Can I cancel?",
+            "expected_chunk": [], "expected_any": ["I don't know"]}
+    trace = run_case(case, FakeRetriever([]), FakeChain("Our policy does not cover cancelling an order."))
+    assert trace["result"] == "pass"

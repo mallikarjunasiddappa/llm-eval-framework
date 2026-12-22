@@ -64,3 +64,7 @@ def test_prompt_uses_the_refusal_phrase_the_metric_detects():
 
 def test_curly_apostrophe_refusal_is_detected():
     assert is_refusal("I don’t know.")
+
+def test_not_covered_wording_is_a_refusal():
+    assert is_refusal("Our policy does not cover whether you can cancel an order before it ships.")
+    assert is_refusal("Our policy doesn’t say whether online orders can be returned in a physical store.")

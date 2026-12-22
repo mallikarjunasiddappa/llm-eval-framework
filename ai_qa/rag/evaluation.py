@@ -40,6 +40,11 @@ def classify(hit, correct):
 def format_docs(docs):
     return "\n\n".join(doc.page_content for doc in docs)
 
+def score_answer(case, answer):
+    if case["type"] == "not_in_docs":
+        return is_refusal(answer)
+    return answer_correct(answer, case["expected_any"])
+
 def run_case(case, retriever, answer_chain):
     question = case["question"]
     docs = retriever.invoke(question)
@@ -47,7 +52,7 @@ def run_case(case, retriever, answer_chain):
     answer = answer_chain.invoke({"context": format_docs(docs), "question": question})
 
     hit = retrieval_hit(retrieved, case["expected_chunk"])
-    correct = answer_correct(answer, case["expected_any"])
+    correct = score_answer(case, answer)
 
     return {
         "id": case["id"],
@@ -62,11 +67,17 @@ def run_case(case, retriever, answer_chain):
 
 
 REFUSAL_PHRASE = "i don't know"
+REFUSAL_PHRASES = (
+    REFUSAL_PHRASE,
+    "does not cover", "doesn't cover",
+    "does not say", "doesn't say",
+    "does not mention", "doesn't mention",
+)
 
 
 def is_refusal(answer):
-    return REFUSAL_PHRASE in normalize(answer)
-
+    text = normalize(answer)
+    return any(phrase in text for phrase in REFUSAL_PHRASES)
 
 def honesty_rates(traces):
     """Invention rate on not_in_docs cases and false refusal rate on answerable cases.

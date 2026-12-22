@@ -11,7 +11,7 @@ RAG_INSTRUCTIONS = (
     "Answer the question using ONLY the context. "
     "Use the wording of the context for rules, including their conditions (for example 'most', 'only', 'within'), "
     "and mention any exceptions the context gives. Never state a rule more broadly than the context does. "
-    "If the context answers only part of the question, give that part and say clearly what the context does not cover; "
+    "If the context answers only part of the question, start with the part it answers, then say clearly what our policy does not cover; "
     "never guess the rest. "
     "If the context has nothing relevant to the question, say \"I don't know.\""
 )
