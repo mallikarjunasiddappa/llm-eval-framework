@@ -35,6 +35,7 @@ class FakeStore:
         return cls()
 
     def as_retriever(self, **kwargs):
+        FakeStore.retriever_kwargs = kwargs
         return None
 
 
@@ -45,3 +46,11 @@ def test_build_rag_uses_the_template_it_is_given(monkeypatch):
     _, answer_chain = system.build_rag([], template=CITE_TEMPLATE)
     assert isinstance(answer_chain, RunnableSequence)
     assert answer_chain.first is CITE_TEMPLATE
+
+def test_build_rag_uses_top_k_setting(monkeypatch):
+    monkeypatch.setattr(system, "InMemoryVectorStore", FakeStore)
+    monkeypatch.setattr(system, "OpenAIEmbeddings", lambda model: None)
+    monkeypatch.setenv("OPENAI_API_KEY", "not-a-real-key")
+    monkeypatch.setattr(system, "TOP_K", 5)
+    system.build_rag([])
+    assert FakeStore.retriever_kwargs["search_kwargs"]["k"] == 5
