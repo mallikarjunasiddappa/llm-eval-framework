@@ -9,6 +9,7 @@ from langchain_core.runnables import RunnablePassthrough
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
 from langchain_text_splitters import MarkdownHeaderTextSplitter
+from ai_qa.llm import DEFAULT_MODEL, REASONING_EFFORT
 
 load_dotenv()
 
@@ -33,7 +34,7 @@ template = ChatPromptTemplate.from_messages([
     ("system", "Answer the question using ONLY the context. If the answer is not in the context, say \"I don't know.\""),
     ("human", "Context:\n{context}\n\nQuestion: {question}"),
 ])
-model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+model = ChatOpenAI(model=DEFAULT_MODEL, reasoning_effort=REASONING_EFFORT)
 
 chain = (
     {"context": retriever | format_docs, "question": RunnablePassthrough()}

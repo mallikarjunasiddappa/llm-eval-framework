@@ -1,5 +1,5 @@
 # test_deepeval.py - DeepEval quality gate over the golden dataset (marker: llm).
-#   AI under test: gpt-4o-mini via ask().  Judge + thresholds: ai_qa/judge.py.
+#   AI under test: gpt-6-luna via ask().  Judge + thresholds: ai_qa/judge.py.
 #   Per case: relevancy (no reference) + G-Eval correctness (vs expected_output).
 #   Correctness = zero tolerance: any case below CORRECTNESS_THRESHOLD fails and is named.
 #   Relevancy  = soft gate: pass_rate(scores, RELEVANCY_THRESHOLD) must be >= 0.8.

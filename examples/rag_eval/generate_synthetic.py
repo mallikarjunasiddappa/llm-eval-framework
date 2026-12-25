@@ -9,6 +9,7 @@ from langchain_core.output_parsers import JsonOutputParser
 from langchain_openai import ChatOpenAI
 from ai_qa.rag.loading import load_chunks
 from ai_qa.rag.filters import is_current
+from ai_qa.llm import DEFAULT_MODEL, REASONING_EFFORT
 
 load_dotenv()
 
@@ -19,7 +20,7 @@ PROMPT = ChatPromptTemplate.from_template(
     'Reply with JSON only: [{{"question": "...", "answer": "..."}}, ...]\n\n'
     "Text:\n{chunk}"
 )
-generator = PROMPT | ChatOpenAI(model="gpt-4o-mini", temperature=0.7) | JsonOutputParser()
+generator = PROMPT | ChatOpenAI(model=DEFAULT_MODEL, reasoning_effort=REASONING_EFFORT) | JsonOutputParser()
 
 synthetic = []
 for chunk in load_chunks():

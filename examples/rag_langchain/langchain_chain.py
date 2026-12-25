@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_openai import ChatOpenAI
+from ai_qa.llm import DEFAULT_MODEL, REASONING_EFFORT
 
 load_dotenv()
 
@@ -13,7 +14,7 @@ template = ChatPromptTemplate.from_messages([
     ("system", "Answer the question using ONLY the context. If the answer is not in the context, say \"I don't know.\""),
     ("human", "Context:\n{context}\n\nQuestion: {question}"),
 ])
-model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+model = ChatOpenAI(model=DEFAULT_MODEL, reasoning_effort=REASONING_EFFORT)
 parser = StrOutputParser()
 
 chain = template | model | parser

@@ -1,6 +1,6 @@
 # llm.py - the ONLY place in the framework that talks to OpenAI.
 #   The API key comes from .env (OPENAI_API_KEY), never from code.
-#   DEFAULT_MODEL is pinned ("gpt-4o-mini") so results don't change because "latest" moved.
+#   DEFAULT_MODEL: gpt-6-luna (no dated snapshot available; the served model is recorded in every saved run).
 #   ask(prompt, model): sends one prompt (HTTP POST to /responses) and returns only the answer text.
 #     Note: API field is input=prompt (prompt= gave a 400 error).
 #   Any OpenAI error (400/401/404/429...) is re-raised as RuntimeError naming the model,
